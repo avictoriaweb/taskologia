@@ -48,7 +48,7 @@
 
     </section>
     @if (selectedTask()) {
-      <app-tasks-details [task]="selectedTask()!" (close)="closeDetails()" (delete)="deleteTask($event)" />
+      <app-tasks-details [task]="selectedTask()!" (close)="selectTask(null)" (delete)="deleteTask($event)" />
     }
   </div>
 
