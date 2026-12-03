@@ -10,7 +10,7 @@
           </div>
         }
         <button type="button"
-                [ngClass]="['task-details__priority',
+                [ngClass]="['transparent-icon-button task-details__priority',
           (task().priority? 'task-details__priority_' + task().priority : '')
           ]"
                 [appTooltip]="task().priority | taskPriority ">
@@ -20,7 +20,7 @@
 
         </button>
       </div>
-      <button class="task-details__close" type="button" (click)="close()" appTooltip="Закрыть">
+      <button class="border-icon-button task-details__close" type="button" (click)="close()" appTooltip="Закрыть">
         <img src="images/icons/cross.svg" alt="Cross">
       </button>
     </div>
@@ -29,7 +29,7 @@
   </div>
   <div class="task-details__footer">
     <div class="task-details__created">Создано: {{ task().createdAt | date:"d MMMM 'в' HH:mm" }}</div>
-    <button class="task-details__delete" type="button" appTooltip="Удалить задачу" (click)="delete()">
+    <button class="transparent-icon-button task-details__delete" type="button" appTooltip="Удалить задачу" (click)="delete()">
       <img src="images/icons/trash.svg" alt="Trash">
     </button>
   </div>

@@ -13,12 +13,12 @@
       </div>
       <form class="tasks__form" (ngSubmit)="addTask()">
         <div class="tasks__input-wrapper">
-          <input type="text" class="tasks__input" name="taskTitle" #taskInput
+          <input type="text" class="form-input tasks__input" name="taskTitle" #taskInput
                  placeholder="Введите новую задачу"
                  [ngModel]="taskTitle()" (ngModelChange)="taskTitle.set($event)"
           >
           <!-- <div class="tasks__description-wrapper" [class.tasks__description-wrapper_show]="taskTitle().trim()">-->
-          <textarea class="tasks__textarea" name="taskDescription" placeholder="Добавьте описание задачи"
+          <textarea class="form-textarea tasks__textarea" name="taskDescription" placeholder="Добавьте описание задачи"
                     *appShowIfValue="taskTitle()"
                     [ngModel]="taskDescription()" (ngModelChange)="taskDescription.set($event)"></textarea>
           <!--  </div>-->
@@ -28,7 +28,7 @@
             </button>
           }
         </div>
-        <button class="tasks__button" *appShowIfValue="taskTitle()">Добавить</button>
+        <button class="button tasks__button" *appShowIfValue="taskTitle()">Добавить</button>
       </form>
 
       <div class="tasks__list">
