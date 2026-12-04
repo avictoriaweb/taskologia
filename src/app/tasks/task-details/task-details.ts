@@ -2,12 +2,14 @@ import {
   AfterViewInit,
   Component,
   ElementRef,
-  EventEmitter, input,
+  EventEmitter,
+  input,
   Input,
   OnDestroy,
-  OnInit, output,
+  OnInit,
+  output,
   Output,
-  ViewChild
+  ViewChild,
 } from '@angular/core';
 import { Task } from '../task';
 import { TooltipDirective } from '../../shared/ui/tooltip';
@@ -29,6 +31,7 @@ export class TaskDetails implements AfterViewInit, OnInit, OnDestroy {
   task = input.required<Task>();
   closed = output<void>({ alias: 'close' });
   deleted = output<number>({ alias: 'delete' });
+  edited=output<Task>({alias: 'edit'});
   @ViewChild('details') details!: ElementRef<HTMLElement>;
   private openingAnimation?: Animation;
   private translateAnimation = 'translateX';
@@ -87,6 +90,10 @@ export class TaskDetails implements AfterViewInit, OnInit, OnDestroy {
 
   delete() {
     this.deleted.emit(this.task().id);
+  }
+
+  edit() {
+    this.edited.emit(this.task());
   }
 
   closeDetailsByEscape() {

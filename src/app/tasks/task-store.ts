@@ -1,5 +1,5 @@
 import { computed, effect, inject, Service, signal } from '@angular/core';
-import { Task } from './task';
+import { Task, TaskBaseModel } from './task';
 import { TaskRepository } from './task-repository';
 
 @Service()
@@ -12,7 +12,7 @@ export class TaskStore {
 
   constructor() {
     effect(() => {
-      this.taskRepository.saveTasks(this.tasks())
+      this.taskRepository.saveTasks(this.tasks());
     });
   }
 
@@ -34,9 +34,9 @@ export class TaskStore {
     this.tasks.update((tasks) => tasks.filter((task) => task.id !== id));
   }
 
-  addTask(title: string, description: string): boolean {
-    const trimmedTitle = title.trim();
-    const trimmedDescription = description.trim();
+  addTask(taskData: TaskBaseModel): boolean {
+    const trimmedTitle = taskData.title.trim();
+    const trimmedDescription = taskData.description.trim();
 
     if (!trimmedTitle) {
       return false;
@@ -50,13 +50,41 @@ export class TaskStore {
       title: trimmedTitle,
       completed: false,
       description: trimmedDescription,
-      priority: null,
+      priority: taskData.priority,
       createdAt: new Date().toISOString(),
-      deadline: null,
+      deadline: taskData.deadLine,
     };
 
     this.tasks.update((currentTasks) => [...currentTasks, newTask]);
 
+    return true;
+  }
+
+  updateTask(id: number, taskData: TaskBaseModel): boolean {
+    const trimmedTitle = taskData.title.trim();
+    const trimmedDescription = taskData.description.trim();
+
+    if (!trimmedTitle) {
+      return false;
+    }
+
+    this.tasks.update((tasks) =>
+      tasks.map((task) =>
+        task.id === id
+          ? {
+              ...task,
+              title: trimmedTitle,
+              description: trimmedDescription,
+              priority: taskData.priority,
+              deadline: taskData.deadLine,
+            }
+          : task,
+      ),
+    );
+    if (this.selectedTask()?.id === id) {
+      const updatedTask = this.tasks().find((task) => task.id === id) || null;
+      this.selectedTask.set(updatedTask);
+    }
     return true;
   }
 

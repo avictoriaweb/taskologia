@@ -23,5 +23,5 @@
       </button>
     }
   </div>
-  <button class="button task-quick-form__button" *appShowIfValue="taskModel().title" [disabled]="taskForm().invalid()">Добавить</button>
+  <button class="button task-quick-form__button" *appShowIfValue="taskModel().title" [disabled]="taskForm().invalid() || taskForm().submitting()">Добавить</button>
 </form>

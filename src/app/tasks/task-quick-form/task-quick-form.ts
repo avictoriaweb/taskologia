@@ -23,6 +23,8 @@ export class TaskQuickForm {
   taskModel = signal<TaskBaseModel>({
     title: '',
     description: '',
+    priority:null,
+    deadLine:null
   });
 
   taskForm = form(
@@ -37,7 +39,7 @@ export class TaskQuickForm {
       submission: {
         action: async (field) => {
           const value = field().value();
-          const taskAdded = this.taskStore.addTask(value.title, value.description);
+          const taskAdded = this.taskStore.addTask(value);
           if (!taskAdded) {
             this.taskInput.nativeElement.focus();
             return;
@@ -45,6 +47,8 @@ export class TaskQuickForm {
           field().reset({
             title: '',
             description: '',
+            priority:null,
+            deadLine:null
           });
         },
       },
@@ -56,6 +60,8 @@ export class TaskQuickForm {
       this.taskModel.set({
         title: savedDraft.title || '',
         description: savedDraft.description || '',
+        priority:null,
+        deadLine:null
       });
     }
 
@@ -64,6 +70,8 @@ export class TaskQuickForm {
         const draft: TaskBaseModel = {
           title: this.taskModel().title,
           description: this.taskModel().description,
+          priority:null,
+          deadLine:null
         };
         this.localStorage.setItem(this.taskDraftStorageKey, draft);
       } else {
@@ -76,6 +84,8 @@ export class TaskQuickForm {
     this.taskForm().reset({
       title: '',
       description: '',
+      priority:null,
+      deadLine:null
     });
     this.taskInput.nativeElement.focus();
   }

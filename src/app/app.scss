@@ -67,6 +67,12 @@
     line-height: 1.1;
   }
 
+  &__info{
+    display: flex;
+    align-items:  center;
+    gap: 20px;
+  }
+
   &__counter {
     padding: 10px 14px;
     border: 1px solid #4c3a73;

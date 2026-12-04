@@ -9,7 +9,14 @@
             <h1 class="tasks__title">Трекер задач</h1>
           </div>
         </div>
-        <div class="tasks__counter">Активных: {{ activeTasksCount() }}</div>
+        <div class="tasks__info">
+          <div class="tasks__counter">Активных: {{ activeTasksCount() }}</div>
+          <button class="border-icon-button" type="button"
+                  (click)="toggleTaskFullFormPopup(true)"
+                  appTooltip="Создать задачу">
+            <img src="images/icons/plus.svg" alt="Создать">
+          </button>
+        </div>
       </div>
       <app-task-quick-form></app-task-quick-form>
 
@@ -30,8 +37,11 @@
 
     </section>
     @if (selectedTask()) {
-      <app-tasks-details [task]="selectedTask()!" (close)="selectTask(null)" (delete)="deleteTask($event)" />
+      <app-tasks-details [task]="selectedTask()!" (close)="selectTask(null)" (delete)="deleteTask($event)"
+                         (edit)="editTask($event)" />
     }
   </div>
-
+  @if (isTaskFullFormOpened()) {
+    <app-task-full-form [task]="editingTask()" (close)="toggleTaskFullFormPopup(false)"></app-task-full-form>
+  }
 </main>
