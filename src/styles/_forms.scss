@@ -21,8 +21,9 @@
   }
 
   &.ng-invalid.ng-touched,
-  &.ng-invalid.ng-dirty{
-border-color: #ef4444;
+  &.ng-invalid.ng-dirty,
+  &_invalid {
+    border-color: #ef4444;
   }
 }
 
@@ -50,7 +51,7 @@ border-color: #ef4444;
   }
 }
 
-.form-error{
+.form-error {
   margin-top: 7px;
   color: #ff6b6b;
   font-size: 13px;

@@ -1,0 +1,27 @@
+
+<form class="task-quick-form" [formRoot]="taskForm" >
+  <div class="task-quick-form__wrapper">
+    <input type="text" class="form-input task-quick-form__input"  #taskInput
+           placeholder="Введите новую задачу"
+           [formField]="taskForm.title"
+    >
+    <!--          @if(taskForm.title().errors().length > 0 && taskForm.title().touched()){-->
+    <!--            <div class="form-error">-->
+    <!--              @for (error of taskForm.title().errors(); track error){-->
+    <!--                <span>{{error.message}}</span>-->
+    <!--              }-->
+    <!--            </div>-->
+    <!--          }-->
+    <!-- <div class="tasks__description-wrapper" [class.tasks__description-wrapper_show]="taskTitle().trim()">-->
+    <textarea class="form-textarea task-quick-form__textarea"  placeholder="Добавьте описание задачи"
+              *appShowIfValue="taskModel().title"
+              [formField]="taskForm.description"></textarea>
+    <!--  </div>-->
+    @if (taskModel().title) {
+      <button class="task-quick-form__clear" type="button" (click)="clearTaskInput()" *appShowIfValue="taskModel().title" appTooltip="Очистить">
+        <img src="images/icons/cross.svg" alt="Cross">
+      </button>
+    }
+  </div>
+  <button class="button task-quick-form__button" *appShowIfValue="taskModel().title" [disabled]="taskForm().invalid()">Добавить</button>
+</form>
