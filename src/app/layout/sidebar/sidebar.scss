@@ -1,0 +1,74 @@
+@use "../../../styles/buttons";
+.sidebar{
+  position: sticky;
+  top:0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 71px;
+  height:  100vh;
+  padding: 14px;
+  box-sizing:  border-box;
+  border-right: 1px solid #3b3256;
+  background: rgba(19, 16, 30, 0.9);
+
+  &__top{
+    display: flex;
+    flex-direction: column;
+    align-items:  center;
+  }
+
+  &__logo{
+    max-width: 44px;
+    margin-bottom: 28px;
+  }
+
+  &__nav{
+    display:  flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__link{
+    display:   flex;
+    align-items:  center;
+    justify-content:  center;
+    width: 40px;
+    height:  40px;
+    box-sizing: border-box;
+
+    img{
+      max-width: 24px;
+    }
+
+    &_active, &:hover{
+      color: #f6f8ff;
+      border-color: #8b5cf6;
+      background: rgba(139,92,246,0.6);
+    }
+  }
+}
+
+@media screen and (max-width: 640px){
+.sidebar{
+  position: static;
+  flex-direction: row;
+  align-items:  center;
+  width:  100%;
+  height: auto;
+  padding: 10px;
+
+  &__top{
+    flex-direction: row;
+  }
+
+  &__logo{
+    display: flex;
+    margin: 0 18px 0 0;
+  }
+
+  &__nav{
+    flex-direction: row;
+  }
+}
+}

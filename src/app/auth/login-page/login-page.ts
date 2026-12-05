@@ -4,11 +4,11 @@ import { passwordNameValidator } from './login-validation';
 
 @Component({
   imports: [ReactiveFormsModule],
-  selector: 'app-login',
-  styleUrl: './login.scss',
-  templateUrl: './login.html',
+  selector: 'app-login-page',
+  styleUrl: './login-page.scss',
+  templateUrl: './login-page.html',
 })
-export class Login {
+export class LoginPage {
   private fb = inject(FormBuilder);
 
   loginForm = this.fb.group({
