@@ -1,5 +1,5 @@
 <div class="login">
-  <form class="login__form" [formGroup]="loginForm" (ngSubmit)="login()">
+  <form class="login__form" [formRoot]="loginForm" >
 
     <div class="login__header">
       <img alt="Логотип" class="login__logo" src="images/logo.svg">
@@ -9,42 +9,44 @@
     </div>
 
     <div class="login__field">
-      <input class="form-input login__input" id="email" name="email" formControlName="email"
+      <input class="form-input login__input" id="email"
+             [formField]="loginForm.email"
+             [class.form-input_invalid]="loginForm.email().invalid() && loginForm.email().touched()"
              placeholder="Введите E-mail" type="email">
-      @if (emailControl.invalid && (emailControl.dirty || emailControl.touched)) {
+      @if (loginForm.email().invalid() && loginForm.email().touched()) {
         <div class="form-error">
-          @if (emailControl.errors?.['required']) {
-            <span>Введите email</span>
-          }
-          @if (emailControl.errors?.['email']) {
-            <span>Введите корректный email</span>
+          @for (error of loginForm.email().errors(); track error){
+            <span>{{error.message}}</span>
           }
         </div>
       }
     </div>
 
     <div class="login__field">
-      <input class="form-input login__input" id="password" name="password" formControlName="password"
+      <input class="form-input login__input" id="password"
+             [formField]="loginForm.password"
+             [class.form-input_invalid]="loginForm.password().invalid() && loginForm.password().touched()"
              placeholder="Введите Пароль" type="password">
-
-      @if (passwordControl.invalid && (passwordControl.dirty || passwordControl.touched)) {
+      @if (loginForm.password().invalid() && loginForm.password().touched()) {
         <div class="form-error">
-          @if (passwordControl.errors?.['required']) {
-            <span>Введите пароль</span>
-          }
-          @if (passwordControl.errors?.['minlength']) {
-            <span>Пароль должен содержать минимум 6 символов</span>
-          }
-          @if (passwordControl.errors?.['passwordNameForbidden']) {
-            <span>Запрещено использовать testologia в пароле</span>
+          @for (error of loginForm.password().errors(); track error){
+            <span>{{error.message}}</span>
           }
         </div>
       }
 
+
     </div>
 
-    <button class="button login__button" [disabled]="loginForm.invalid" >Войти</button>
+    <button class="button login__button" [disabled]="loginForm().invalid() || loginForm().submitting()" >Войти</button>
 
+    @if (loginForm().errors.length>0) {
+      <div class="form-error login__common-error">
+        @for (error of loginForm().errors(); track error){
+          <span>{{error.message}}</span>
+        }
+      </div>
+    }
 
   </form>
 </div>

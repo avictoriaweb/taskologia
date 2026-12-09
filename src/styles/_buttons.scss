@@ -7,6 +7,10 @@
   background: linear-gradient(135deg, #8b5cf6, #7c3aed);
   transition: transform 0.2s, opacity 0.2s, box-shadow 0.2s;
 
+  &:is(a){
+    text-decoration: none;
+  }
+
   &:hover {
     transform: translateY(-1px);
     opacity: 0.95;

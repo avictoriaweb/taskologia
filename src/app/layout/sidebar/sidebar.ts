@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthStore } from '../../auth/auth-store';
 
 @Component({
   imports: [RouterLink, RouterLinkActive],
@@ -7,4 +8,13 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './sidebar.scss',
   templateUrl: './sidebar.html',
 })
-export class Sidebar {}
+export class Sidebar {
+
+  private readonly authStore = inject(AuthStore);
+  private readonly router = inject(Router);
+
+  logout():void{
+    this.authStore.logout();
+    this.router.navigate(['/login']);
+  }
+}
