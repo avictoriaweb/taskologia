@@ -8,16 +8,31 @@ import { authGuard } from './auth/auth-guard';
 import { authGuestGuard } from './auth/auth-guest-guard';
 
 export const routes: Routes = [
-  {path: 'login',canActivate:[authGuestGuard], component: LoginPage},
-  {path:'', redirectTo: '/tasks', pathMatch: 'full'},
   {
-    path:'',
-    component: MainLayout,
+    path: 'login',
+    canActivate: [authGuestGuard],
+    loadComponent: () => import('./auth/login-page/login-page').then((m) => m.LoginPage),
+  },
+  { path: '', redirectTo: '/tasks', pathMatch: 'full' },
+  {
+    path: '',
+    loadComponent: () => import('./layout/main-layout/main-layout').then((m) => m.MainLayout),
     canActivateChild: [authGuard],
     children: [
-      {path: 'tasks', component: TasksPage},
-      {path: 'calendar', component: CalendarPage},
-    ]
+      {
+        path: 'tasks',
+        loadChildren: () => import('./tasks/tasks.routes').then((m) => m.tasksRoutes),
+      },
+      {
+        path: 'calendar',
+        loadComponent: () =>
+          import('./calendar/calendar-page/calendar-page').then((m) => m.CalendarPage),
+      },
+    ],
   },
-  {path:'**', component: NotFoundPage}
+  {
+    path: '**',
+    loadComponent: () =>
+      import('./pages/not-found-page/not-found-page').then((m) => m.NotFoundPage),
+  },
 ];

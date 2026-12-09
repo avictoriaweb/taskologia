@@ -6,6 +6,7 @@ import { TaskQuickForm } from '../task-quick-form/task-quick-form';
 import { TooltipDirective } from '../../shared/ui/tooltip';
 import { TaskStore } from '../task-store';
 import { Task } from '../task';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 
 @Component({
   imports: [TaskCard, TaskDetails, TaskFullForm, TaskQuickForm, TooltipDirective],
@@ -14,17 +15,42 @@ import { Task } from '../task';
   templateUrl: './tasks-page.html',
 })
 export class TasksPage {
-
   @ViewChild(TaskDetails) taskDetails?: TaskDetails;
 
   private readonly taskStore = inject(TaskStore);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
 
   tasks = this.taskStore.tasks;
   selectedTask = this.taskStore.selectedTask;
   activeTasksCount = this.taskStore.activeTasksCount;
 
   isTaskFullFormOpened = signal(false);
-  editingTask =signal<Task | null>(null);
+  editingTask = signal<Task | null>(null);
+
+  constructor() {
+    this.route.params.subscribe((params) => {
+      this.updateSelectedTaskFromRoute(params);
+    });
+  }
+
+  private updateSelectedTaskFromRoute(params:Params){
+    const id = params['id'];
+
+    if (!id) {
+      this.taskStore.selectTask(null);
+      return;
+    }
+
+    const taskId = Number(id);
+    const task = this.tasks().find((task) => task.id === taskId) || null;
+    if (!task) {
+      this.taskStore.selectTask(null);
+      this.router.navigate(['/tasks']);
+      return;
+    }
+    this.taskStore.selectTask(task);
+  }
 
   toggleTask(task: Task) {
     this.taskStore.toggleTask(task);
@@ -35,13 +61,18 @@ export class TasksPage {
   }
 
   selectTask(task: Task | null) {
-    const taskSelected = this.taskStore.selectTask(task);
-    if (!taskSelected) {
-      this.taskDetails?.highlightPanel();
+    if (!task) {
+      this.router.navigate(['/tasks']);
+      return;
     }
+    if (this.selectedTask()?.id === task.id) {
+      this.taskDetails?.highlightPanel();
+      return;
+    }
+    this.router.navigate(['/tasks', task.id]);
   }
 
-  editTask(task:Task){
+  editTask(task: Task) {
     this.toggleTaskFullFormPopup(true, task);
   }
 
