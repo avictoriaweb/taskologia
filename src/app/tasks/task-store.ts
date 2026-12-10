@@ -1,19 +1,33 @@
 import { computed, effect, inject, Service, signal } from '@angular/core';
 import { Task, TaskBaseModel } from './task';
 import { TaskRepository } from './task-repository';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Service()
 export class TaskStore {
   private readonly taskRepository = inject(TaskRepository);
 
-  tasks = signal<Task[]>(this.taskRepository.getTasks());
+  tasks = signal<Task[]>([]);
+  tasksError = signal<string|null>(null);
   selectedTask = signal<Task | null>(null);
   activeTasksCount = computed(() => this.tasks().filter((task) => !task.completed).length);
 
-  constructor() {
-    effect(() => {
-      this.taskRepository.saveTasks(this.tasks());
-    });
+  loadTasks(){
+    this.tasksError.set(null);
+    this.taskRepository.getTasks().subscribe(
+      {
+        next: tasks =>{
+          this.tasks.set(tasks);
+        },
+        error: (error: HttpErrorResponse) =>{
+          this.tasksError.set('Попробуйте перезайти в систему или обратитесь в поддержку');
+          console.error(error);
+        },
+        complete: () => {
+          console.log('Запрос завершен');
+        }
+      }
+      )
   }
 
   toggleTask(taskToToggle: Task) {

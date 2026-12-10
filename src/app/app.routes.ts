@@ -21,7 +21,7 @@ export const routes: Routes = [
     children: [
       {
         path: 'tasks',
-        loadChildren: () => import('./tasks/tasks.routes').then((m) => m.tasksRoutes),
+        loadComponent: () => import('./tasks/tasks-page/tasks-page').then((m) => m.TasksPage),
       },
       {
         path: 'calendar',
