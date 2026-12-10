@@ -1,0 +1,96 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "admin@test.com",
+      "name": "Demo User",
+      "passwordHash": "$2b$10$6oFQKgqryE6RkY.1cIVdhuywq/MgCKI.w0HvolmNxyZMvmXmfuX5u"
+    },
+    {
+      "id": 2,
+      "email": "user2@test.com",
+      "name": "User Two",
+      "passwordHash": "$2b$10$GWbkqarDjFMufEqvG4Hz8uHcCBEh60.O9IdyBoU4il8XMWxuj5VSq"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Изучить API",
+      "completed": false,
+      "description": "Проверить работу CRUD-эндпоинтов",
+      "createdAt": "2026-07-14T10:00:00.000Z",
+      "deadline": "2026-07-20T12:00:00.000Z",
+      "priority": "medium",
+      "userId": 1,
+      "completedAt": null
+    },
+    {
+      "id": 2,
+      "title": "Настроить авторизацию lol",
+      "completed": true,
+      "description": "JWT access и refresh токены Настроить авторизацию lol",
+      "createdAt": "2026-07-14T11:00:00.000Z",
+      "deadline": null,
+      "priority": "medium",
+      "userId": 1,
+      "completedAt": "2026-07-17T19:36:45.863Z"
+    },
+    {
+      "id": 5,
+      "userId": 2,
+      "title": "User2 task",
+      "completed": false,
+      "description": "only mine",
+      "createdAt": "2026-07-14T13:13:43.044Z",
+      "deadline": null,
+      "priority": null,
+      "completedAt": null
+    },
+    {
+      "id": 6,
+      "userId": 1,
+      "title": "Моя задача 1",
+      "completed": true,
+      "description": "ЗАдача 1",
+      "createdAt": "2026-07-16T08:37:40.005Z",
+      "deadline": "2026-07-17T22:38:00.000Z",
+      "priority": "high",
+      "completedAt": "2026-07-17T19:41:55.882Z"
+    },
+    {
+      "id": 9,
+      "userId": 1,
+      "title": "asdasd asd as 2 2 2 2",
+      "completed": false,
+      "description": "d asd asd asd 22 22",
+      "createdAt": "2026-07-17T19:38:31.837Z",
+      "deadline": "2026-07-18T19:38:00.000Z",
+      "priority": "medium",
+      "completedAt": null
+    },
+    {
+      "id": 10,
+      "userId": 1,
+      "title": "qweqweqweqw",
+      "completed": true,
+      "description": "eqwqweqwe",
+      "createdAt": "2026-06-18T07:41:07.397Z",
+      "deadline": "2026-07-24T07:41:00.000Z",
+      "priority": null,
+      "completedAt": "2026-07-18T07:41:58.536Z"
+    }
+  ],
+  "refreshTokens": [
+    {
+      "userId": 2,
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjIsImlhdCI6MTc4NDAzNDgyMiwiZXhwIjoxNzg0NjM5NjIyfQ.sO88f1FKRQrQhYQjyYIdFoQISSamyd1N0cUUKQ6FqfM"
+    },
+    {
+      "userId": 1,
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc4NDM2ODE5MSwiZXhwIjoxNzg0OTcyOTkxfQ.Bm77h3Zy1tveP_qF0tBIHSPQ3QRPlsxc4RSSlxdzpug"
+    }
+  ],
+  "nextTaskId": 11,
+  "nextUserId": 3
+}
