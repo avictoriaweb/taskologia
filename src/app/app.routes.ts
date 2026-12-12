@@ -28,6 +28,11 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./calendar/calendar-page/calendar-page').then((m) => m.CalendarPage),
       },
+      {
+        path: 'statistics',
+        loadComponent: () =>
+          import('./statistics/statistics-page/statistics-page').then((m) => m.StatisticsPage),
+      },
     ],
   },
   {

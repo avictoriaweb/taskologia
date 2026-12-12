@@ -1,0 +1,221 @@
+@use "../../../styles/forms";
+@use "../../../styles/buttons";
+
+.statistics {
+  color: #f5f5f5;
+
+  &__container {
+    min-height: calc(100vh - 48px);
+    padding: 32px;
+    box-sizing: border-box;
+    border: 1px solid #3b3256;
+    border-radius: 28px;
+    background: rgba(19, 16, 30, 0.9);
+    box-shadow: 0 24px 80px rgba(12, 5, 30, 0.5);
+  }
+
+  &__title {
+    margin: 0;
+    font-family: RubikSemiBold, sans-serif;
+    font-size: 32px;
+    line-height: 1.1;
+  }
+
+  &__month-input {
+    margin: 20px 0;
+    width: auto;
+  }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  &__state {
+    padding: 28px;
+    border: 1px dashed #4a3a67;
+    border-radius: 20px;
+    text-align: center;
+    color: #b4accf;
+    box-sizing: border-box;
+  }
+
+  &__state-title {
+    margin: 0 0 6px;
+    color: #f5f5f5;
+    font-size: 18px;
+  }
+
+  &__state-description {
+    font-size: 14px;
+    color: #b4accf;
+  }
+
+  &__state-reload {
+    margin-top: 20px;
+  }
+
+  &__loader {
+    margin: 20px auto;
+    width: 38px;
+    height: 38px;
+    border: 3px solid #334155;
+    border-top-color: #8b5cf6;
+    border-radius: 50%;
+    animation: statistics-loader 0.8s linear infinite;
+  }
+}
+
+.statistics-card {
+  padding: 16px;
+  border: 1px solid #362c4f;
+  border-radius: 20px;
+  background: #181326;
+  transition: border-color 0.2s, background 0.2s;
+  box-sizing: border-box;
+
+  &:hover {
+    border-color: #6d50a9;
+    background: #1f1731;
+  }
+
+  &_wide {
+    grid-column: span 4;
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  &__icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      width: 24px;
+      height: 24px;
+    }
+
+    &_total {
+      background: rgb(139 92 246 / 14%);
+    }
+
+    &_completed {
+      background: rgb(34 197 94 / 14%);
+    }
+
+    &_progress {
+      background: rgb(59 130 246 / 14%);
+    }
+
+    &_overdue {
+      background: rgb(239 68 68 / 14%);
+    }
+
+    &_on-time {
+      background: rgb(20 184 166 / 14%);
+    }
+  }
+
+  &__label {
+    font-size: 14px;
+    line-height: 1.4;
+    color: #c9c0e4;
+  }
+
+  &__value {
+    font-family: RubikSemiBold, sans-serif;
+    font-size: 34px;
+    margin-bottom: 6px;
+  }
+
+  &__hint {
+    font-size: 13px;
+    color: #4b3d68;
+  }
+
+  &__result {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    align-items: end;
+    gap: 32px;
+  }
+
+  &__progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #c9c0e4;
+
+    strong {
+      color: #8b5cf6ff;
+    }
+  }
+
+  &__progress-line {
+    height: 8px;
+    border-radius: 10px;
+    background: #2f2547;
+  }
+
+  &__progress-value {
+    height: 100%;
+    border-radius: inherit;
+    background: #8b5cf6ff;
+  }
+}
+
+@keyframes statistics-loader {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media screen and (max-width: 1100px) {
+  .statistics {
+    &__cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .statistics-card {
+    &_wide {
+      grid-column: span 2;
+    }
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .statistics {
+    padding: 20px;
+
+    &__month-input {
+      width: 100%;
+    }
+
+    &__cards {
+      grid-template-columns: 1fr;
+    }
+  }
+  .statistics-card {
+    &_wide {
+      grid-column: span 1;
+    }
+
+    &__result {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+}

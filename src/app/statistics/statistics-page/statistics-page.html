@@ -1,0 +1,113 @@
+<section class="statistics">
+  <div class="statistics__container">
+    <h1 class="statistics__title">Статистика задач</h1>
+
+    <input class="form-input statistics__month-input" type="month"
+           [value]="selectedMonth()" (change)="selectedMonth.set($event.target!.value)"
+    >
+    @if (statisticsResource.isLoading()) {
+      <div class="statistics__state">
+        <div class="statistics__loader"></div>
+        <div class="statistics__state-title">Загружаем статистику</div>
+        <div class="statistics__state-description">Получаем информацию о задачах за выбранный месяц</div>
+      </div>
+    } @else if (statisticsResource.error()) {
+      <div class="statistics__state">
+        <div class="statistics__state-title">Не удалось загрузить статистику</div>
+        <div class="statistics__state-description">Попробуйте перезайти в систему или обратитесь в поддержку</div>
+        <button class="button statistics__state-reload" (click)="statisticsResource.reload()" >Повторить запрос</button>
+      </div>
+    } @else if (statisticsResource.hasValue()) {
+      @let statistics = statisticsResource.value();
+
+      <div class="statistics__cards">
+
+        <div class="statistics-card">
+          <div class="statistics-card__top">
+            <div class="statistics-card__icon statistics-card__icon_total">
+              <img alt="Всего задач" src="images/icons/bars.svg">
+            </div>
+
+            <span class="statistics-card__label">Всего задач</span>
+          </div>
+
+          <div class="statistics-card__value">{{ statistics.total }}</div>
+
+          <div class="statistics-card__hint">Создано за выбранный месяц</div>
+        </div>
+
+        <div class="statistics-card">
+          <div class="statistics-card__top">
+            <div class="statistics-card__icon statistics-card__icon_completed">
+              <img alt="Выполнено" src="images/icons/tick.svg">
+            </div>
+
+            <span class="statistics-card__label">Выполнено</span>
+          </div>
+
+          <div class="statistics-card__value">{{ statistics.completed }}</div>
+
+          <div class="statistics-card__hint">Всего выполненных за месяц</div>
+        </div>
+
+        <div class="statistics-card">
+          <div class="statistics-card__top">
+            <div class="statistics-card__icon statistics-card__icon_progress">
+              <img alt="В работе" src="images/icons/tick.svg">
+            </div>
+
+            <span class="statistics-card__label">Запланировано</span>
+          </div>
+
+          <div class="statistics-card__value">{{ statistics.inProgress }}</div>
+
+          <div class="statistics-card__hint">Еще требуют выполнения</div>
+        </div>
+
+        <div class="statistics-card">
+          <div class="statistics-card__top">
+            <div class="statistics-card__icon statistics-card__icon_overdue">
+              <img alt="Просрочено" src="images/icons/tick.svg">
+            </div>
+
+            <span class="statistics-card__label">Просрочено</span>
+          </div>
+
+          <div class="statistics-card__value">{{ statistics.overdue }}</div>
+
+          <div class="statistics-card__hint">Не выполнено до дедлайна</div>
+        </div>
+
+        <div class="statistics-card statistics-card_wide">
+          <div class="statistics-card__top">
+            <div class="statistics-card__icon statistics-card__icon_on-time">
+              <img alt="Выполнено в срок" src="images/icons/tick.svg">
+            </div>
+
+            <span class="statistics-card__label">Выполнено в срок</span>
+          </div>
+
+          <div class="statistics-card__result">
+            <div class="statistics-card__info">
+              <div class="statistics-card__value">{{ statistics.completedOnTime }}</div>
+              <div class="statistics-card__hint">{{ completedOnTimePercent() }}% от выполненных задач</div>
+            </div>
+            <div class="statistics-card__progress">
+              <div class="statistics-card__progress-info">
+                <span>Выполнение в срок</span>
+                <strong>{{ completedOnTimePercent() }}%</strong>
+              </div>
+              <div class="statistics-card__progress-line">
+                <div class="statistics-card__progress-value" [style.width.%]="completedOnTimePercent()"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    }
+
+  </div>
+</section>
+
