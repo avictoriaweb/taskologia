@@ -38,18 +38,20 @@ export class TaskQuickForm {
     {
       submission: {
         action: async (field) => {
-          const value = field().value();
-          const taskAdded = this.taskStore.addTask(value);
-          if (!taskAdded) {
+          try {
+            const value = field().value();
+            const taskAdded = await this.taskStore.addTask(value);
+            field().reset({
+              title: '',
+              description: '',
+              priority:null,
+              deadLine:null
+            });
+          } catch (error) {
             this.taskInput.nativeElement.focus();
             return;
           }
-          field().reset({
-            title: '',
-            description: '',
-            priority:null,
-            deadLine:null
-          });
+
         },
       },
     },

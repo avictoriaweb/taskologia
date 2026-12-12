@@ -1,5 +1,5 @@
 import { computed, effect, inject, Service, signal } from '@angular/core';
-import { Task, TaskBaseModel } from './task';
+import { Task, TaskBaseModel, TaskCreateUpdateModel } from './task';
 import { TaskRepository } from './task-repository';
 import { HttpErrorResponse } from '@angular/common/http';
 
@@ -8,98 +8,111 @@ export class TaskStore {
   private readonly taskRepository = inject(TaskRepository);
 
   tasks = signal<Task[]>([]);
-  tasksError = signal<string|null>(null);
+  tasksError = signal<string | null>(null);
   selectedTask = signal<Task | null>(null);
   activeTasksCount = computed(() => this.tasks().filter((task) => !task.completed).length);
 
-  loadTasks(){
-    this.tasksError.set(null);
-    this.taskRepository.getTasks().subscribe(
-      {
-        next: tasks =>{
+  loadTasks():Promise<void> {
+    return new Promise((resolve, reject) => {
+      this.tasksError.set(null);
+      this.taskRepository.getTasks().subscribe({
+        next: (tasks) => {
           this.tasks.set(tasks);
+          resolve();
         },
-        error: (error: HttpErrorResponse) =>{
+        error: (error: HttpErrorResponse) => {
           this.tasksError.set('Попробуйте перезайти в систему или обратитесь в поддержку');
           console.error(error);
+          reject();
         },
-        complete: () => {
-          console.log('Запрос завершен');
-        }
-      }
-      )
+      });
+    });
+
   }
 
   toggleTask(taskToToggle: Task) {
-    this.tasks.update((tasks) =>
-      tasks.map((task) =>
-        task.id === taskToToggle.id ? { ...task, completed: !task.completed } : task,
-      ),
-    );
-    if (this.selectedTask()?.id === taskToToggle.id) {
-      this.selectedTask.set(this.tasks().find((task) => task.id === taskToToggle.id) || null);
-    }
+    this.taskRepository
+      .updateTask(taskToToggle.id, { completed: !taskToToggle.completed })
+      .subscribe({
+        next: (updatedTask: Task) => {
+          this.syncStateAfterUpdateTask(updatedTask);
+        },
+        error: () => {
+          alert('Ошибка при обновлении задачи');
+        },
+      });
   }
 
   deleteTask(id: number) {
-    if (this.selectedTask()?.id === id) {
-      this.selectedTask.set(null);
-    }
-    this.tasks.update((tasks) => tasks.filter((task) => task.id !== id));
+    this.taskRepository.deleteTask(id).subscribe({
+      next: () => {
+        if (this.selectedTask()?.id === id) {
+          this.selectedTask.set(null);
+        }
+        this.tasks.update((tasks) => tasks.filter((task) => task.id !== id));
+      },
+      error: () => {
+        alert('Ошибка при удалении задачи');
+      },
+    });
   }
 
-  addTask(taskData: TaskBaseModel): boolean {
-    const trimmedTitle = taskData.title.trim();
-    const trimmedDescription = taskData.description.trim();
+  addTask(taskData: TaskBaseModel): Promise<void> {
+    return new Promise((resolve, reject) => {
+      const trimmedTitle = taskData.title.trim();
+      const trimmedDescription = taskData.description.trim();
 
-    if (!trimmedTitle) {
-      return false;
-    }
+      if (!trimmedTitle) {
+        return reject();
+      }
 
-    const tasks = this.tasks();
-    const lastTask = tasks[tasks.length - 1];
+      const newTask: TaskCreateUpdateModel = {
+        title: trimmedTitle,
+        description: trimmedDescription,
+        priority: taskData.priority,
+        deadline: taskData.deadLine,
+      };
 
-    const newTask: Task = {
-      id: lastTask ? lastTask.id + 1 : 1,
-      title: trimmedTitle,
-      completed: false,
-      description: trimmedDescription,
-      priority: taskData.priority,
-      createdAt: new Date().toISOString(),
-      deadline: taskData.deadLine,
-    };
-
-    this.tasks.update((currentTasks) => [...currentTasks, newTask]);
-
-    return true;
+      this.taskRepository.addTask(newTask).subscribe({
+        next: (addedTask: Task) => {
+          this.tasks.update((currentTasks) => [...currentTasks, addedTask]);
+          resolve();
+        },
+        error: () => {
+          alert('Ошибка при добавлении задачи');
+          reject();
+        },
+      });
+    });
   }
 
-  updateTask(id: number, taskData: TaskBaseModel): boolean {
-    const trimmedTitle = taskData.title.trim();
-    const trimmedDescription = taskData.description.trim();
+  updateTask(id: number, taskData: TaskBaseModel): Promise<void> {
+    return new Promise((resolve, reject) => {
+      const trimmedTitle = taskData.title.trim();
+      const trimmedDescription = taskData.description.trim();
 
-    if (!trimmedTitle) {
-      return false;
-    }
+      if (!trimmedTitle) {
+        return reject();
+      }
 
-    this.tasks.update((tasks) =>
-      tasks.map((task) =>
-        task.id === id
-          ? {
-              ...task,
-              title: trimmedTitle,
-              description: trimmedDescription,
-              priority: taskData.priority,
-              deadline: taskData.deadLine,
-            }
-          : task,
-      ),
-    );
-    if (this.selectedTask()?.id === id) {
-      const updatedTask = this.tasks().find((task) => task.id === id) || null;
-      this.selectedTask.set(updatedTask);
-    }
-    return true;
+      this.taskRepository
+        .updateTask(id, {
+          title: trimmedTitle,
+          description: trimmedDescription,
+          priority: taskData.priority,
+          deadline: taskData.deadLine,
+        })
+        .subscribe({
+          next: (updatedTask: Task) => {
+            this.syncStateAfterUpdateTask(updatedTask);
+            resolve();
+          },
+          error: () => {
+            alert('Ошибка при обновлении задачи');
+            reject();
+          },
+        });
+    });
   }
 
   selectTask(task: Task | null): boolean {
@@ -108,5 +121,14 @@ export class TaskStore {
     }
     this.selectedTask.set(task);
     return true;
+  }
+
+  private syncStateAfterUpdateTask(updatedTask: Task){
+    this.tasks.update((tasks) =>
+      tasks.map((task) => (task.id === updatedTask.id ? updatedTask : task)),
+    );
+    if (this.selectedTask()?.id === updatedTask.id) {
+      this.selectedTask.set(updatedTask);
+    }
   }
 }

@@ -11,8 +11,8 @@ import { formatDateTimeLocalToIso, formatIsoToDateTimeLocal } from './deadline-d
   styleUrl: './task-full-form.scss',
   templateUrl: './task-full-form.html',
   host: {
-    '(document:keydown.escape)': 'close()'
-  }
+    '(document:keydown.escape)': 'close()',
+  },
 })
 export class TaskFullForm implements OnInit {
   private readonly taskStore = inject(TaskStore);
@@ -30,36 +30,38 @@ export class TaskFullForm implements OnInit {
     {
       submission: {
         action: async (field) => {
-          const editingTask = this.task();
+          try {
+            const editingTask = this.task();
 
-          const value = field().value();
-          const taskData = {
-            ...value,
-            deadline: value.deadLine ? formatDateTimeLocalToIso(value.deadLine) : null
-          };
-          const success = editingTask
-            ? this.taskStore.updateTask(editingTask.id, taskData)
-            : this.taskStore.addTask(taskData);
+            const value = field().value();
+            const taskData = {
+              ...value,
+              deadline: value.deadLine ? formatDateTimeLocalToIso(value.deadLine) : null,
+            };
+            editingTask
+              ? await this.taskStore.updateTask(editingTask.id, taskData)
+              : await this.taskStore.addTask(taskData);
 
-          if (!success) {
+            return this.close();
+
+          } catch (e) {
             return {
               kind: 'save-error',
               message: 'Не удалось сохранить задачу',
-              fieldTree: field
+              fieldTree: field,
             };
           }
-          this.close();
-          return;
-        }
-      }
-    }
+
+        },
+      },
+    },
   );
 
   priorities: { value: TaskPriorityType; label: string }[] = [
     { value: null, label: 'Нет' },
     { value: 'low', label: 'Низкий' },
     { value: 'medium', label: 'Средний' },
-    { value: 'high', label: 'Высокий' }
+    { value: 'high', label: 'Высокий' },
   ];
 
   ngOnInit() {
@@ -77,7 +79,7 @@ export class TaskFullForm implements OnInit {
       title: '',
       description: '',
       priority: null,
-      deadLine: formatIsoToDateTimeLocal(date)
+      deadLine: formatIsoToDateTimeLocal(date),
     };
   }
 
@@ -86,7 +88,7 @@ export class TaskFullForm implements OnInit {
       title: task.title,
       description: task.description,
       priority: task.priority,
-      deadLine: task.deadline ? formatIsoToDateTimeLocal(new Date(task.deadline)) : null
+      deadLine: task.deadline ? formatIsoToDateTimeLocal(new Date(task.deadline)) : null,
     };
   }
 

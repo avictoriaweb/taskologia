@@ -16,3 +16,11 @@ export type TaskBaseModel = {
   priority: TaskPriorityType;
   deadLine: string | null;
 };
+
+export type TaskCreateUpdateModel = {
+  title?: string;
+  completed?: boolean;
+  description?: string;
+  deadline?: string | null;
+  priority?: TaskPriorityType;
+}
