@@ -1,11 +1,13 @@
 export type User = {
+  id:number;
   email: string;
   name: string;
 }
 
 export type LoginResponse = {
-  token: string,
-  user: User,
+  token: string;
+  refreshToken:string;
+  user: User;
 }
 export type LoginFormModel = {
   email: string;

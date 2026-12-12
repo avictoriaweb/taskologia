@@ -34,20 +34,17 @@ export class LoginPage {
     {
       submission: {
         action: async (field) => {
-          const { email, password } = this.loginModel();
-          const isLoggedIn = this.authStore.login(email, password);
-          if (!isLoggedIn) {
-            return {
-              kind: 'login-error',
-              message: 'Неверный логин или пароль',
-              fieldTree: field,
-            };
-          }
-          const redirectUrl = this.route.snapshot.queryParamMap.get('redirectUrl') || '/tasks';
-
-
-          await this.router.navigateByUrl(redirectUrl);
-          return;
+          try {
+            const { email, password } = this.loginModel();
+            await this.authStore.login(email, password);
+            const redirectUrl = this.route.snapshot.queryParamMap.get('redirectUrl') || '/tasks';
+            await this.router.navigateByUrl(redirectUrl);
+            return ;
+          }catch (error) {  return {
+            kind: 'login-error',
+            message: 'Неверный логин или пароль',
+            fieldTree: field,
+          };}
         },
       },
     },

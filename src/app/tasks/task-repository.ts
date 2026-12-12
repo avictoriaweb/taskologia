@@ -13,34 +13,18 @@ export class TaskRepository {
   private readonly apiUrl = 'http://localhost:3001/tasks';
 
   getTasks(): Observable<Task[]> {
-    return this.http.get<Task[]>(this.apiUrl, {
-      headers: {
-        Authorization: 'Bearer testologiatest',
-      },
-    });
+    return this.http.get<Task[]>(this.apiUrl);
   }
 
   addTask(task: TaskCreateUpdateModel): Observable<Task> {
-    return this.http.post<Task>(this.apiUrl, task, {
-      headers: {
-        Authorization: 'Bearer testologiatest',
-      },
-    });
+    return this.http.post<Task>(this.apiUrl, task);
   }
 
   updateTask(id: number, taskData: TaskCreateUpdateModel): Observable<Task> {
-    return this.http.put<Task>(`${this.apiUrl}/${id}`, taskData, {
-      headers: {
-        Authorization: 'Bearer testologiatest',
-      },
-    });
+    return this.http.put<Task>(`${this.apiUrl}/${id}`, taskData);
   }
 
   deleteTask(id:number): Observable<void>{
-    return  this.http.delete<void>(`${this.apiUrl}/${id}`,{
-      headers: {
-        Authorization: 'Bearer testologiatest',
-      },
-    });
+    return  this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }
