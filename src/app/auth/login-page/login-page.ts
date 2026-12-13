@@ -5,6 +5,7 @@ import { LoginFormModel } from '../user';
 import { email, form, FormField, FormRoot, minLength, required, validate } from '@angular/forms/signals';
 import { AuthStore } from '../auth-store';
 import { ActivatedRoute, Router } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   imports: [ReactiveFormsModule, FormRoot, FormField],
@@ -36,7 +37,7 @@ export class LoginPage {
         action: async (field) => {
           try {
             const { email, password } = this.loginModel();
-            await this.authStore.login(email, password);
+            await firstValueFrom(this.authStore.login(email, password));
             const redirectUrl = this.route.snapshot.queryParamMap.get('redirectUrl') || '/tasks';
             await this.router.navigateByUrl(redirectUrl);
             return ;

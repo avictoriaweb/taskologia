@@ -9,6 +9,10 @@ export type LoginResponse = {
   refreshToken:string;
   user: User;
 }
+export type RefreshTokenResponse = {
+  token: string;
+  user: User;
+}
 export type LoginFormModel = {
   email: string;
   password: string;

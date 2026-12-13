@@ -14,7 +14,7 @@ export class Sidebar {
   private readonly router = inject(Router);
 
   logout():void{
-    this.authStore.logout();
+    this.authStore.logout().subscribe();
     this.router.navigate(['/login']);
   }
 }

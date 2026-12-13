@@ -1,5 +1,5 @@
 import { inject, Service } from '@angular/core';
-import { LoginResponse } from './user';
+import { LoginResponse, RefreshTokenResponse } from './user';
 import { HttpClient, HttpContext } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { SKIP_AUTH } from './auth-interceptor';
@@ -18,6 +18,12 @@ export class AuthRepository {
 
   logout(refreshToken:string):Observable<void>{
     return  this.http.post<void>(`${this.apiUrl}/auth/logout`, { refreshToken },{
+      context: new HttpContext().set(SKIP_AUTH,true)
+    });
+  }
+
+  refreshToken(refreshToken:string):Observable<RefreshTokenResponse>{
+    return this.http.post<RefreshTokenResponse>(`${this.apiUrl}/auth/refresh`, {refreshToken },{
       context: new HttpContext().set(SKIP_AUTH,true)
     });
   }

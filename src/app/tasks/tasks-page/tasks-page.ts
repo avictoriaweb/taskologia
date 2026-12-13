@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal, ViewChild } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, signal, ViewChild } from '@angular/core';
 import { TaskCard } from '../task-card/task-card';
 import { TaskDetails } from '../task-details/task-details';
 import { TaskFullForm } from '../task-full-form/task-full-form';
@@ -7,6 +7,8 @@ import { TooltipDirective } from '../../shared/ui/tooltip';
 import { TaskStore } from '../task-store';
 import { Task } from '../task';
 import { ActivatedRoute, Params, Router } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { switchMap } from 'rxjs';
 
 @Component({
   imports: [TaskCard, TaskDetails, TaskFullForm, TaskQuickForm, TooltipDirective],
@@ -17,6 +19,7 @@ import { ActivatedRoute, Params, Router } from '@angular/router';
 export class TasksPage implements OnInit{
   @ViewChild(TaskDetails) taskDetails?: TaskDetails;
 
+ private readonly destroyRef = inject(DestroyRef);
   private readonly taskStore = inject(TaskStore);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -30,9 +33,17 @@ export class TasksPage implements OnInit{
   editingTask = signal<Task | null>(null);
 
  async ngOnInit(){
-    await this.taskStore.loadTasks();
-    this.route.queryParams.subscribe((params) => {
-      this.updateSelectedTaskFromRoute(params);
+    this.taskStore.loadTasks()
+      .pipe(
+        switchMap(()=>this.route.queryParams),
+        takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+      next: (params)=>{
+        this.updateSelectedTaskFromRoute(params);
+      },
+      error:(error)=>{
+        console.error(error);
+      }
     });
   }
 
@@ -55,11 +66,11 @@ export class TasksPage implements OnInit{
   }
 
   toggleTask(task: Task) {
-    this.taskStore.toggleTask(task);
+    this.taskStore.toggleTask(task).subscribe();
   }
 
   deleteTask(id: number) {
-    this.taskStore.deleteTask(id);
+    this.taskStore.deleteTask(id).subscribe();
   }
 
   selectTask(task: Task | null) {
